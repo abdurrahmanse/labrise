@@ -1,98 +1,181 @@
 # Labrise
 
-A free roadmap to a fully funded **research** Master's or PhD abroad, for engineering students in any department.
+**A free, structured roadmap for engineering students pursuing funded research Master's and PhD programmes abroad.**
 
----
-
-## About
-
-Labrise shows engineering students how to win a funded research place abroad, step by step. It brings the plan, the guides and a directory of research professors, universities and funders into one simple site. Research is the focus: research Master's and PhD programmes, in any engineering department.
-
-## Mission
-
-Make funded research study abroad clear and fair for every engineering student, whatever their background.
-
-## Vision
-
-A world where a good student never misses a funded research place because they did not know where to look or what to do next.
-
----
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/license-unspecified-lightgrey)](#license)
 
 ## Overview
 
-| What | Where |
-| :--- | :--- |
-| 6-step roadmap | `/steps` |
-| Profile checklist | `/profile` |
-| How to apply | `/apply` |
-| 27 guides (CV, SOP, IELTS, visa and more) | `/guides` |
-| Countries, universities, research professors, labs, funders, scholarships | `/directory` |
-| Research fields and regions (compare and browse) | `/directory/fields`, `/directory/regions` |
-| Common problems and fixes | `/problems` |
-| Contact and corrections | `/contact` |
+Labrise helps engineering students in any department turn a funded research degree abroad into a clear, actionable plan. It combines application guidance, checklists, research directory data, scholarships, and evidence-based data verification in one privacy-friendly website.
 
-**In numbers:** 57 countries, 875 universities, about 1,500 professors, about 200 funders, about 150 scholarships and 106 labs, groups and communities.
+**Live site:** https://scholarship-roadmap.vercel.app
 
-Every country links to its universities, professors, labs and funders. Every entry has its own page, split into small pages (for a lab: people, funding, how to join, the place behind it), with a path at the top of each page.
+## Features
 
-## Who it is for
+- **Six-step application roadmap** for Bachelor's through PhD-level preparation
+- **Profile and application checklists** with progress saved locally in the browser
+- **Study and application guides** covering CVs, statements of purpose, proposals, language tests, visas, and interviews
+- **Research directory** for countries, universities, professors, labs, funders, and scholarships
+- **Field and region discovery** for comparing research opportunities
+- **Common problems and solutions** for applications and academic communication
+- **Scholarship workflows** for browsing, filtering, and tracking opportunities
+- **Saved entries** with no account or server-side personal data
+- **Verified source links** and transparent review status for directory records
+- **Search, mobile layouts, dark mode, structured metadata, and sitemap support**
 
-Engineering students, in any department, who want a funded research Master's or PhD abroad and need a clear path.
+## Directory in Numbers
 
-## Our promise
+| Resource | Approximate coverage |
+| :--- | ---: |
+| Countries | 57 |
+| Universities | 875 |
+| Professors | 1,500 |
+| Funders | 200 |
+| Scholarships | 150 |
+| Labs and research communities | 106 |
 
-- **Real data only.** Entries come from official pages. Entries added from public sources and not yet checked against their official page say so on their own page instead of showing a review date. Links are re-checked with `npm run verify:links`, and professors are checked against OpenAlex with `npm run verify:professors`.
-- **Research only.** Funders limited to other fields (humanities, health, peace studies, regional studies) are left out. Entries that need a human look are marked on their page.
-- **No made-up emails.** A professor's email is shown only if an official page lists it.
-- **Always check the source.** Each page shows its review date and a link to the official site.
-- **Free and private.** No account. Your notes stay in your browser.
+Coverage values may change as the directory is reviewed and expanded.
 
-## Contact
+## Technology Stack
 
-Found a mistake or want to suggest an entry? Use the contact page or write to abdurrahmansoftw@gmail.com.
+- **Framework:** Next.js 16 App Router
+- **Language:** TypeScript
+- **UI:** React 19 and Tailwind CSS 4
+- **State and data:** Zustand, TanStack Query, and TanStack Table
+- **Forms and URL state:** nuqs
+- **Validation:** Zod
+- **Testing:** Node test runner through `tsx`
+- **Browser testing:** Playwright
+- **Quality checks:** ESLint and custom repository structure/data scripts
 
-Based in Dhaka, Bangladesh.
+## Getting Started
 
----
+### Prerequisites
 
-## Keeping the data honest
+- Node.js 22 or later
+- npm 10 or later
 
-| Command | What it does |
-| :--- | :--- |
-| `npm run check:data` | Finds duplicates, bad links, unlinked professors, country mismatches and labs that point at nothing |
-| `npm run verify` | Lint, tests, data checks and structure checks in one go (what CI runs before the build) |
-| `npm run verify:links` | Visits every official link in the directory |
-| `npm run verify:professors` | Compares each professor with OpenAlex (name, institution, country) |
-| `npm run discover:professors -- --missing 2` | Finds engineering researchers for universities that have few professors |
-
-OpenAlex allows about 1,000 calls a day without a key, so the last two work in batches. With a free key from [openalex.org/settings/api](https://openalex.org/settings/api), set `OPENALEX_API_KEY` and `discover:professors` has no daily limit.
-
-CI (`.github/workflows`) runs the checks and the build on every push and pull request, and checks the official links once a week.
-
-## Run it
+### Installation
 
 ```bash
-npm install
+git clone https://github.com/abdurrahmanse/labrise.git
+cd labrise
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). It runs on the bundled data, with no backend needed.
+Open http://localhost:3000.
 
-## Project structure
+The project runs on bundled mock data by default. It does not require a database or separate backend for local development.
 
-```
-app/              Routes (pages, layouts, API routes)
-modules/          Features. Inside a feature a file is at most one folder deep: modules/<feature>/<folder>/<file>
-shared/           Feature-agnostic UI, hooks, utils, API client, query setup
-core/             Config, composition roots, site layout, providers
-infrastructure/   Data sources: bundled data and REST
-content/          Bundled content and UI copy
+### Production build
+
+```bash
+npm run build
+npm start
 ```
 
-How the pieces connect, how to plug in a backend, and the rules the linter enforces are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+## Environment Configuration
 
-Before pushing: `npm run verify && npm run build`.
+Copy the example file when integrating an external API:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Scope | Description |
+| :--- | :--- | :--- |
+| `NEXT_PUBLIC_API_BASE_URL` | Browser and server | External API base URL; empty uses built-in `/api` routes |
+| `NEXT_PUBLIC_DATA_PROVIDER` | Browser and server | `mock` or `rest`; inferred from the API base URL when omitted |
+| `NEXT_PUBLIC_APP_ENV` | Browser and server | `development`, `staging`, or `production` |
+| `NEXT_PUBLIC_SITE_URL` | Browser and server | Canonical public site URL |
+| `API_BASE_URL` | Server only | Server-rendering API URL; falls back to `NEXT_PUBLIC_API_BASE_URL` |
+| `API_TOKEN` | Server only | Optional bearer token for the external API |
+| `REVALIDATE_SECRET` | Server only | Secret protecting the on-demand revalidation route |
+| `OPENALEX_API_KEY` | Scripts only | Optional key for higher-rate professor discovery and verification |
+
+The complete variable reference is available in [`.env.example`](.env.example).
+
+## Available Commands
+
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Run TypeScript validation |
+| `npm test` | Run unit tests |
+| `npm run verify` | Run all standard lint, test, data, and structure checks |
+| `npm run check:data` | Check duplicate entries, broken relationships, and country mismatches |
+| `npm run check:routes` | Validate application route structure |
+| `npm run check:cycles` | Detect circular imports |
+| `npm run check:unused` | Detect unused files |
+| `npm run check:types` | Run custom type-usage checks |
+| `npm run verify:links` | Recheck official directory links |
+| `npm run verify:professors` | Compare professor records with OpenAlex |
+| `npm run discover:professors -- --missing 2` | Discover missing engineering professors for a university |
+
+Before opening a pull request:
+
+```bash
+npm run verify
+npm run build
+```
+
+## Project Structure
+
+```text
+app/              Next.js routes, layouts, and built-in API handlers
+modules/          Feature modules and domain logic
+shared/           Reusable UI, hooks, utilities, API, and browser state
+core/             Providers, environment, composition roots, and site layout
+infrastructure/   Bundled and REST data implementations
+content/          Static content and bundled directory data
+public/           Public static assets
+scripts/          Data, route, architecture, and verification tools
+docs/             Architecture and contributor documentation
+```
+
+Labrise uses a modular monolith: route files remain thin, features own their domain logic, and infrastructure implementations are selected through composition roots. See [Architecture](docs/ARCHITECTURE.md) for data flow, module boundaries, and backend integration guidance.
+
+## Data and Quality
+
+Directory entries aim to link to official institutional, laboratory, funder, or university sources. Labrise does not generate professor email addresses: an address is shown only when an official page lists it.
+
+The repository includes automated checks for:
+
+- Duplicate and orphaned records
+- Invalid or inconsistent relationships
+- Country and institution mismatches
+- Route, import-cycle, and unused-code issues
+- Official link availability
+- Professor identity against OpenAlex
+
+CI runs validation and the production build for pushes and pull requests. Official links are also checked on a scheduled weekly workflow.
+
+## Contributing
+
+Contributions are welcome.
+
+1. Create a focused branch from `main`.
+2. Follow the existing modular architecture and naming conventions.
+3. Add or update tests for behavior changes.
+4. Run `npm run verify` and `npm run build`.
+5. Open a pull request with a clear description and verification steps.
+
+For data corrections or missing entries, use the [contact page](https://scholarship-roadmap.vercel.app/contact) or email abdurrahmansoftw@gmail.com.
+
+## Contact
+
+- **Email:** abdurrahmansoftw@gmail.com
+- **Location:** Dhaka, Bangladesh
+- **GitHub:** https://github.com/abdurrahmanse/labrise
 
 ## License
 
-[MIT](LICENSE)
+A license has not yet been specified for this repository.
