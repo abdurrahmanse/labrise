@@ -77,6 +77,13 @@ export const detailText = {
     scholarship: (host: string, covers: string) => `Hosted in ${host}. Covers: ${covers}.`,
     professor: (university: string, country: string, group: string) => `${university}, ${country}. Research group: ${group}.`
   },
+  applyPortal: {
+    title: (name: string) => `Apply to ${name}`,
+    hint: "Create your account and submit your application here.",
+    button: "Apply now",
+    short: "Apply",
+    missing: (name: string) => `We have not yet confirmed the application portal of ${name}.`
+  },
   facts: {
     fundedRoutes: "Funded routes",
     whatYouGet: "What you get",
@@ -88,7 +95,6 @@ export const detailText = {
     funding: "Funding",
     typicalDeadline: "Typical deadline",
     officialSite: "Official site",
-    applyPortal: "Apply online",
     officialPage: "Official page",
     whoItSupports: "Who it supports",
     basedIn: "Based in",
@@ -149,8 +155,7 @@ export const detailText = {
     universityRoute: "Want a university route instead?",
     universityRouteLink: "See how to apply to a university",
     dossier: (country: string) => `Open the full ${country} dossier →`,
-    website: (name: string) => `${name} website`,
-    applyAt: (name: string) => `${name} application portal`
+    website: (name: string) => `${name} website`
   },
   scholarshipSteps: {
     official: "Read the official page",

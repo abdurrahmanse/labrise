@@ -8,6 +8,7 @@ import { countryDetails } from "../data/countryDetails";
 import type { UniversityEntry } from "../types";
 import { countrySlug } from "../utils/slugs";
 import { APPLY_STEPS } from "../detail/applySteps";
+import { ApplyPortalCta } from "../detail/ApplyPortalCta";
 import { CountryFacts } from "../detail/CountryFacts";
 
 export function UniversityStudySection({ university }: { university: UniversityEntry }) {
@@ -16,6 +17,7 @@ export function UniversityStudySection({ university }: { university: UniversityE
 
   return (
     <>
+      <ApplyPortalCta university={university} />
       {detail && (
         <>
           <Block title={detailText.blocks.studyingIn(university.country)}>
@@ -25,7 +27,7 @@ export function UniversityStudySection({ university }: { university: UniversityE
             <BulletList items={detail.scholarships} />
           </Block>
           <Block title={detailText.blocks.openPositions}>
-            <ExternalLinks items={[university.apply ? { label: detailText.hints.applyAt(university.name), href: university.apply } : { label: detailText.hints.website(university.name), href: university.site }, ...detail.find]} />
+            <ExternalLinks items={detail.find} />
           </Block>
           <Block title={detailText.blocks.tipsShort}>
             <BulletList items={detail.tips} />

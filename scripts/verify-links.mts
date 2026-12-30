@@ -4,6 +4,7 @@ import { providers, scholarships, universities } from "../modules/directory/data
 
 const targets = [
   ...universities.map((u) => ({ kind: "university", name: u.name, url: u.site })),
+  ...universities.flatMap((u) => (u.apply ? [{ kind: "portal", name: u.name, url: u.apply }] : [])),
   ...providers.map((p) => ({ kind: "provider", name: p.name, url: p.site })),
   ...scholarships.map((s) => ({ kind: "scholarship", name: s.name, url: s.site }))
 ];

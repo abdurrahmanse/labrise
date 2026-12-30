@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Block } from "@/shared/components/Block";
+import { ApplyLink } from "../cards/ApplyLink";
 import { rosterText } from "@/content/text/directory";
 import type { UniversityEntry } from "../types";
 import { universitySlug } from "../utils/slugs";
@@ -11,9 +12,12 @@ export function UniversityGroupBlock({ university, children }: { university: Uni
   return (
     <Block title={university.name}>
       {children}
-      <Link href={`/directory/universities/${universitySlug(university)}`} className={`text-sm font-bold ${inlineLinkClass}`}>
-        {rosterText.universityDetails}
-      </Link>
+      <div className="flex flex-wrap items-center gap-3">
+        <Link href={`/directory/universities/${universitySlug(university)}`} className={`text-sm font-bold ${inlineLinkClass}`}>
+          {rosterText.universityDetails}
+        </Link>
+        <ApplyLink university={university} />
+      </div>
     </Block>
   );
 }

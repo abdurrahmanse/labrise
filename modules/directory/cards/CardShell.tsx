@@ -15,11 +15,13 @@ interface CardShellProps {
   title: string;
   /** Flag, avatar or icon shown at the top of the card. */
   media?: ReactNode;
+  /** A second control beside "Details", such as apply. */
+  action?: ReactNode;
   children: ReactNode;
 }
 
 /** Shared look for directory cards: a coloured top edge, title, facts and a details link. */
-export function CardShell({ href, eyebrow, title, media, children }: CardShellProps) {
+export function CardShell({ href, eyebrow, title, media, action, children }: CardShellProps) {
   const prefetch = usePrefetchHref(href);
   return (
     <article onMouseEnter={prefetch} onFocus={prefetch} className={liftCard("flex flex-col gap-3 pt-6")}>
@@ -32,8 +34,9 @@ export function CardShell({ href, eyebrow, title, media, children }: CardShellPr
         <Link href={href} className={`${titleGroupClass} after:absolute after:inset-0 after:content-['']`}>{title}</Link>
       </h3>
       <div className="space-y-2 text-slate-300">{children}</div>
-      <div className="mt-auto pt-2">
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
         <ViewDetails label={commonText.actions.details} />
+        {action}
       </div>
     </article>
   );

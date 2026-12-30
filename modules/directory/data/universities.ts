@@ -1,6 +1,7 @@
 import type { UniversityEntry } from "../types";
 import { expansionUniversities } from "./universitiesExpansion";
 import { moreUniversities } from "./universitiesMore";
+import { universityPortals } from "./universityPortals";
 
 const baseUniversities: UniversityEntry[] = [
   { name: "ETH Zurich", country: "Switzerland", region: "Europe", funding: "Salaried PhD contract", deadline: "Rolling per post", site: "https://ethz.ch" },
@@ -77,4 +78,4 @@ const baseUniversities: UniversityEntry[] = [
   { name: "University of Auckland", country: "New Zealand", region: "Oceania", funding: "Doctoral scholarship", deadline: "Rolling", site: "https://auckland.ac.nz" }
 ];
 
-export const universities: UniversityEntry[] = [...baseUniversities, ...moreUniversities, ...expansionUniversities];
+export const universities: UniversityEntry[] = [...baseUniversities, ...moreUniversities, ...expansionUniversities].map((u) => ({ ...u, apply: universityPortals[u.name] }));

@@ -1,4 +1,5 @@
 import { countries, universities, professors, providers, scholarships, labs } from "../modules/directory/data/index";
+import { universityPortals } from "../modules/directory/data/universityPortals";
 import * as S from "../modules/directory/utils/slugs";
 import { universityOfProfessor } from "../modules/directory/lookups/universityLookups";
 let failures = 0;
@@ -6,7 +7,8 @@ const fail = (n: number) => { failures += n; };
 const dup=(a:string[],n:string)=>{const m=new Map<string,number>();a.forEach(x=>m.set(x,(m.get(x)||0)+1));const d=[...m].filter(([,c])=>c>1);console.log(n,"dups:",d.length,d.slice(0,5));fail(d.length);};
 dup(countries.map(S.countrySlug),"country");dup(universities.map(S.universitySlug),"university");dup(professors.map(S.professorSlug),"professor");dup(providers.map(S.providerSlug),"provider");dup(scholarships.map(S.scholarshipSlug),"scholarship");
 const bad=(n:string,l:string[])=>{const b=l.filter(u=>!/^https:\/\/[^ ]+\.[a-z]/.test(u));console.log(n,"bad:",b);fail(b.length);};
-bad("uni sites",universities.map(u=>u.site));bad("provider sites",providers.map(p=>p.site));bad("sch sites",scholarships.map(s=>s.site));
+bad("uni sites",universities.map(u=>u.site));bad("uni portals",universities.flatMap(u=>u.apply?[u.apply]:[]));
+const unknownPortals=Object.keys(universityPortals).filter(n=>!universities.some(u=>u.name===n));console.log("portals for unknown universities:",unknownPortals);fail(unknownPortals.length);bad("provider sites",providers.map(p=>p.site));bad("sch sites",scholarships.map(s=>s.site));
 console.log("prof w/o uni:",professors.filter(p=>!universityOfProfessor(p)).map(p=>p.name));
 console.log("prof country mismatch:",professors.filter(p=>{const u=universityOfProfessor(p);return u&&u.country!==p.country}).map(p=>p.name));
 console.log("uni w/o prof:",universities.filter(u=>!professors.some(p=>universityOfProfessor(p)?.name===u.name)).length,"of",universities.length);
