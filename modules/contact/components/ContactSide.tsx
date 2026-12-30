@@ -5,7 +5,7 @@ import { IconBadge } from "@/shared/components/IconBadge";
 import { ContourPattern } from "@/shared/illustrations/ContourPattern";
 import { actionLinkClass } from "@/shared/components/linkStyles";
 
-const card = "border-2 border-white/30 bg-canvas-card/60 p-5 backdrop-blur-xl shadow-[4px_4px_0_0_color-mix(in_srgb,var(--pure-fg)_30%,transparent)]";
+const card = "border-2 border-white/30 bg-canvas-card/60 p-5 backdrop-blur-xl shadow-md";
 const osmLink = `https://www.openstreetmap.org/?mlat=${contactInfo.latitude}&mlon=${contactInfo.longitude}#map=11/${contactInfo.latitude}/${contactInfo.longitude}`;
 
 export function ContactSide() {

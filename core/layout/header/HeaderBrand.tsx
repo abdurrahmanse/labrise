@@ -12,7 +12,7 @@ export function HeaderBrand() {
       aria-label={commonText.brand.homeLabel}
     >
       {/* Sleek Logo Icon */}
-      <Logo size={36} className="shrink-0 shadow-[3px_3px_0_0_rgba(15,23,42,0.2)] transition-transform duration-200 group-hover:scale-105" />
+      <Logo size={36} className="shrink-0 shadow-md transition-transform duration-200 group-hover:scale-105" />
 
       {/* Modern Typographic Wordmark */}
       <div className="flex items-baseline gap-1.5 max-[380px]:hidden">

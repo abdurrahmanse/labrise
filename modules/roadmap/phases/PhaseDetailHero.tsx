@@ -19,7 +19,7 @@ export function PhaseDetailHero({ phase }: PhaseDetailHeroProps) {
         className="absolute top-0 inset-x-0 h-[500px] pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 85% 60% at 50% -15%, color-mix(in srgb, var(--pure-fg) calc(0.1 * 100%), transparent) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 75%)",
+            "radial-gradient(ellipse 85% 60% at 50% -15%, color-mix(in srgb, var(--c-primary) 22%, transparent) 0%, color-mix(in srgb, var(--c-plum) 9%, transparent) 45%, transparent 75%)",
         }}
       />
 
@@ -28,7 +28,7 @@ export function PhaseDetailHero({ phase }: PhaseDetailHeroProps) {
         className="absolute inset-0 pointer-events-none opacity-25"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px)",
+            "linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
           WebkitMaskImage:
             "radial-gradient(ellipse 65% 55% at 50% 20%, #000 30%, transparent 85%)",

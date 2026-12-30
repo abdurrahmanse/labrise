@@ -8,21 +8,25 @@
    ─────────────────────────────────────────────────────────── */
 .light {
   color-scheme: light;
-  --line: rgba(0, 0, 0, 0.3);
-  --color-canvas-base: var(--pure-bg);
-  --color-canvas-card: var(--pure-bg);
-  --color-canvas-card-hover: var(--pure-bg);
-  --color-canvas-border: rgba(0, 0, 0, 0.3);
-  --color-canvas-ink: var(--pure-bg);
-  --color-white: var(--pure-fg);
-  --background: var(--pure-bg);
-  --foreground: var(--pure-fg);
-  --pure-fg: #000000;
-  --pure-bg: #ffffff;
-  --btn-bg: #000000;
-  --btn-fg: #ffffff;
-  --btn-hover: #3f3f46;
-
+  /* Light theme: soft green-white paper, white cards, flag green and flag red */
+  --pure-bg: #f7faf8;
+  --pure-fg: #0f2119;
+  --surface: #ffffff;
+  --muted: #44584e;
+  --c-primary: #006a4e;
+  --c-red: #c8142f;
+  --c-plum: #b3122b;
+  --c-cyan: #08705a;
+  --c-teal: #00664b;
+  --shade: rgba(38, 52, 44, 0.09);
+  --glow-1: rgba(0, 106, 78, 0.075);
+  --glow-2: rgba(244, 42, 65, 0.10);
+  --dot: rgba(0, 106, 78, 0.09);
+  --line: rgba(0, 106, 78, 0.16);
+  --btn-bg: var(--c-primary);
+  --btn-fg: #fbfaf6;
+  --btn-hover: #00533d;
+  --btn-gradient: linear-gradient(135deg, #007a5a 0%, #005b43 100%);
 
   /* Readable status colours on a light canvas */
   --color-emerald-300: #047857;
@@ -42,38 +46,14 @@
   --color-rose-950: #fff1f2;
 }
 
-/* Bright accent text is too light on white: use the deeper shades */
-.light .text-indigo-200,
-.light .text-indigo-300,
-.light .text-indigo-400,
-.light .hover\:text-indigo-200:hover,
-.light .hover\:text-indigo-300:hover,
-.light .text-purple-300,
-.light .text-purple-400 {
-  color: #000000;
-}
-
-.light .text-cyan-300,
-.light .text-cyan-400,
-.light .text-teal-300,
-.light .text-teal-400 {
-  color: #000000;
-}
-
 .light .glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-
-.light .bg-field {
-  background-image:
-    radial-gradient(60% 55% at 78% 0%, rgba(0, 0, 0, 0.11), transparent 72%),
-    linear-gradient(to bottom, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  box-shadow: var(--shadow-md);
 }
 
 /* White hover fills become ink in light mode, so their dark text needs flipping */
 .light .hover\:bg-white:hover {
-  color: #ffffff;
+  color: var(--pure-bg);
 }
 
 /* Touch screens: links that stand alone in a list get a taller hit area (WCAG target size). */
@@ -85,7 +65,7 @@
   }
 }
 
-/* Solid accent fills use the foreground colour, so the text on them takes the background colour in both themes. */
+/* Solid accent fills are strong in both themes, so the text on them takes the background colour in both themes. */
 :is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-purple-500, .bg-purple-600, .bg-blue-500, .bg-blue-600, .bg-cyan-500, .bg-cyan-600, .bg-teal-500, .bg-teal-600, .from-indigo-600),
 :is(.bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-purple-500, .bg-purple-600, .bg-blue-500, .bg-blue-600, .bg-cyan-500, .bg-cyan-600, .bg-teal-500, .bg-teal-600, .from-indigo-600) :is(.text-white, [class*="text-slate-"]) {
   color: var(--pure-bg);

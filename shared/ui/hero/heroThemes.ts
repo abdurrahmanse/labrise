@@ -12,28 +12,25 @@ export interface HeroThemeStyles {
   orbRight: string;
 }
 
-const spotlight = (mid: string) =>
-  `radial-gradient(ellipse 85% 60% at 50% -15%, color-mix(in srgb, var(--pure-fg) calc(0.1 * 100%), transparent) 0%, ${mid} 45%, transparent 75%)`;
+const spotlight = (color: string) =>
+  `radial-gradient(ellipse 85% 60% at 50% -15%, color-mix(in srgb, ${color} 22%, transparent) 0%, color-mix(in srgb, ${color} 8%, transparent) 45%, transparent 75%)`;
 
-const WHITE_3 = "rgba(255, 255, 255, 0.03)";
-
-/** Every theme currently shares one palette; only the middle stop of the spotlight differs. */
-const base: Omit<HeroThemeStyles, "spotlight"> = {
-  badgeContainer: "bg-white/[0.06] border-white/40 shadow-transparent",
+/** The badge is shared; each theme has its own title gradient and spotlight colour. */
+const base = {
+  badgeContainer: "bg-indigo-400/10 border-indigo-400/40 shadow-transparent",
   badgeText: "text-slate-100",
-  radarPing: "bg-indigo-400",
-  radarDot: "bg-indigo-400",
-  gradient: "from-indigo-400 via-indigo-300 to-white",
+  radarPing: "bg-rose-400",
+  radarDot: "bg-rose-400",
   defaultHighlightIcon: "text-indigo-400",
   orbLeft: "bg-indigo-400/10",
-  orbRight: "bg-white/5"
+  orbRight: "bg-rose-400/10"
 };
 
 export const THEME_STYLES: Record<PageHeroTheme, HeroThemeStyles> = {
-  indigo: { ...base, spotlight: spotlight("rgba(255, 255, 255, 0.04)") },
-  cyan: { ...base, spotlight: spotlight(WHITE_3) },
-  purple: { ...base, spotlight: spotlight("color-mix(in srgb, var(--pure-fg) calc(0.04 * 100%), transparent)") },
-  emerald: { ...base, spotlight: spotlight(WHITE_3) },
-  amber: { ...base, spotlight: spotlight(WHITE_3) },
-  blue: { ...base, spotlight: spotlight(WHITE_3) }
+  indigo: { ...base, gradient: "from-[var(--c-primary)] via-[var(--c-primary)] to-[var(--c-red)]", spotlight: spotlight("var(--c-primary)") },
+  cyan: { ...base, gradient: "from-[var(--c-primary)] via-[var(--c-primary)] to-[var(--c-red)]", spotlight: spotlight("var(--c-primary)") },
+  purple: { ...base, gradient: "from-[var(--c-primary)] via-[var(--c-primary)] to-[var(--c-red)]", spotlight: spotlight("var(--c-red)") },
+  emerald: { ...base, gradient: "from-[var(--c-primary)] via-[var(--c-primary)] to-[var(--c-red)]", spotlight: spotlight("var(--c-primary)") },
+  amber: { ...base, gradient: "from-[var(--c-primary)] via-[var(--c-primary)] to-[var(--c-red)]", spotlight: spotlight("var(--c-red)") },
+  blue: { ...base, gradient: "from-[var(--c-primary)] via-[var(--c-primary)] to-[var(--c-red)]", spotlight: spotlight("var(--c-primary)") }
 };

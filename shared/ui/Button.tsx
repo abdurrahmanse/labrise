@@ -22,23 +22,23 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-[var(--btn-bg)] hover:bg-[var(--btn-hover)] text-[var(--btn-fg)] border-2 border-[var(--btn-bg)] shadow-[4px_4px_0_0_color-mix(in_srgb,var(--pure-fg)_30%,transparent)] hover:shadow-[var(--hover-shadow)] hover:-translate-y-px active:translate-y-0 active:shadow-none uppercase tracking-wider",
+          "bg-[var(--btn-bg)] bg-[image:var(--btn-gradient)] hover:brightness-110 text-[var(--btn-fg)] border-2 border-[var(--btn-bg)] shadow-md hover:shadow-[var(--hover-shadow)] hover:-translate-y-px active:translate-y-0 active:shadow-none uppercase tracking-wider",
         secondary:
-          "bg-transparent hover:bg-[var(--hover-fill)] hover:border-[var(--hover-line)] text-[var(--btn-bg)] border-2 border-[var(--btn-bg)] shadow-[3px_3px_0_0_color-mix(in_srgb,var(--pure-fg)_30%,transparent)] uppercase tracking-wider",
+          "bg-transparent hover:bg-[var(--hover-fill)] hover:border-[var(--hover-line)] text-[var(--btn-bg)] border-2 border-[var(--btn-bg)] shadow-md uppercase tracking-wider",
         outline:
           "bg-transparent hover:bg-[var(--hover-fill)] hover:border-[var(--hover-line)] text-[var(--btn-bg)] border-2 border-[var(--btn-bg)] uppercase tracking-wider",
         ghost: "bg-transparent hover:bg-[var(--hover-fill)] text-slate-400 border border-transparent",
         danger:
           "bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-500/40 shadow-lg shadow-rose-950/50",
         indigo:
-          "bg-transparent hover:bg-[var(--hover-fill)] hover:border-[var(--hover-line)] text-[var(--btn-bg)] border-2 border-[var(--btn-bg)] shadow-[3px_3px_0_0_color-mix(in_srgb,var(--pure-fg)_30%,transparent)]",
-        cyan: "bg-transparent hover:bg-[var(--hover-fill)] hover:border-[var(--hover-line)] text-[var(--btn-bg)] border-2 border-[var(--btn-bg)] shadow-[3px_3px_0_0_color-mix(in_srgb,var(--pure-fg)_30%,transparent)]",
+          "bg-transparent hover:bg-[var(--hover-fill)] hover:border-[var(--hover-line)] text-[var(--btn-bg)] border-2 border-[var(--btn-bg)] shadow-md",
+        cyan: "bg-transparent hover:bg-[var(--hover-fill)] hover:border-[var(--hover-line)] text-[var(--btn-bg)] border-2 border-[var(--btn-bg)] shadow-md",
         emerald:
           "bg-emerald-950/50 hover:bg-emerald-900/50 text-emerald-300 border border-emerald-500/40 shadow-md shadow-emerald-950/50",
         amber:
           "bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 shadow-md shadow-amber-950/50",
         purple:
-          "bg-transparent hover:bg-[var(--hover-fill)] hover:border-[var(--hover-line)] text-[var(--btn-bg)] border-2 border-[var(--btn-bg)] shadow-[3px_3px_0_0_color-mix(in_srgb,var(--pure-fg)_30%,transparent)]"
+          "bg-transparent hover:bg-[var(--hover-fill)] hover:border-[var(--hover-line)] text-[var(--btn-bg)] border-2 border-[var(--btn-bg)] shadow-md"
       },
       fullWidth: { true: "w-full", false: "" }
     },

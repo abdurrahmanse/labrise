@@ -1,9 +1,35 @@
 
-/* Page field: one soft blue light from the top, fading into the flat canvas. No grid, no second colour. */
+/* Page field: a see-through flag of Bangladesh. A green ground with the red disc set a little left of centre,
+   as on the flag, and a fine dot grain that fades downwards. The disc radius is one fifth of the flag's length. */
 .bg-field {
-  background-image:
-    radial-gradient(60% 55% at 78% 0%, rgba(0, 0, 0, 0.18), transparent 72%),
-    radial-gradient(45% 40% at 8% 0%, rgba(0, 0, 0, 0.07), transparent 75%);
+  background-color: var(--glow-1);
+}
+
+.bg-field::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 45%;
+  width: min(40vw, 72vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--glow-2);
+  transform: translate(-50%, -50%);
+}
+
+.bg-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000, transparent 70%);
+}
+
+@media (max-width: 767px) {
+  .bg-field::before {
+    width: 72vw;
+  }
 }
 
 .bg-dot-pattern {
@@ -21,11 +47,11 @@
 
 /* Glass surface: frosted translucent panel + brutalist edge */
 .glass-panel {
-  background: rgba(18, 18, 20, 0.55);
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 5px 5px 0 0 rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--pure-fg) 6%, transparent), var(--shadow-md);
 }
 
 .glass-panel-hover {
@@ -33,10 +59,10 @@
 }
 
 .glass-panel-hover:hover {
-  background: rgba(24, 24, 27, 0.7);
-  border-color: #000000;
-  box-shadow: 8px 8px 0 0 #000000;
-  transform: translate(-3px, -3px);
+  background: var(--surface);
+  border-color: var(--hover-line);
+  box-shadow: var(--hover-shadow);
+  transform: translateY(-3px);
 }
 
 /* Brutalist helpers */
@@ -49,13 +75,16 @@
 }
 
 /* Flat text accents (gradients dropped for the minimal look) */
-.gradient-text-indigo,
+.gradient-text-indigo {
+  color: var(--c-primary);
+}
+
 .gradient-text-purple {
-  color: #000000;
+  color: var(--c-plum);
 }
 
 .gradient-text-cyan {
-  color: #ffffff;
+  color: var(--c-cyan);
 }
 
 .gradient-text-emerald {
@@ -63,7 +92,7 @@
 }
 
 .gradient-text-amber {
-  color: #ffffff;
+  color: var(--c-red);
 }
 
 /* Keyframe Animations (kept restrained) */
@@ -142,7 +171,7 @@
 .glow-indigo,
 .glow-emerald,
 .glow-purple {
-  box-shadow: 3px 3px 0 0 rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 18px -4px var(--c-primary);
 }
 
 /* ───────────────────────────────────────────────────────────
@@ -158,12 +187,12 @@
 [class*="border-white/5"]:not(:hover),
 [class*="border-white/10"]:not(:hover),
 [class*="border-white/[0.0"]:not(:hover) {
-  border-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--line);
 }
 
 /* Brutalist: keyboard focus is a hard lime outline */
 :focus-visible {
-  outline: 2px solid #000000;
+  outline: 2px solid var(--c-primary);
   outline-offset: 2px;
 }
 
@@ -204,4 +233,13 @@
 
 [class*="border-white/"]:not(:hover):not(:focus-within) {
   border-color: var(--line);
+}
+
+/* Corners: every boxed surface and control shares one soft radius. */
+:where(.border, .border-2, .border-4, .glass-panel):not(.rounded-full) {
+  border-radius: var(--radius-xl);
+}
+
+:where(button, input, select, textarea, a[class*="bg-"]):not(.rounded-full):not([type="range"]) {
+  border-radius: var(--radius-md);
 }

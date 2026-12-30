@@ -17,7 +17,7 @@ export function JourneyCard({ item: { href, title, body, points, Icon }, index: 
   return (
       <Link
         href={href}
-        className={surface({ tone: "panel", depth: "none", padding: "xl", className: "group relative flex h-full gap-5 overflow-hidden shadow-[5px_5px_0_0_color-mix(in_srgb,var(--pure-fg)_30%,transparent)] transition-all duration-150 hover:-translate-x-[3px] hover:-translate-y-[3px] hover:border-indigo-400 hover:shadow-[8px_8px_0_0_color-mix(in_srgb,var(--pure-fg)_30%,transparent)]" })}
+        className={surface({ tone: "panel", depth: "none", padding: "xl", className: "group relative flex h-full gap-5 overflow-hidden shadow-md transition-all duration-150 hover:-translate-x-[3px] hover:-translate-y-[3px] hover:border-indigo-400 hover:shadow-md" })}
       >
         <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-indigo-600 to-cyan-400" />
         {i === 0 && <ContourPattern className="absolute -right-10 -top-4 hidden h-48 w-80 opacity-40 md:block" />}

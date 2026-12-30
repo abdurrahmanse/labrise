@@ -41,3 +41,8 @@ a:focus-visible, button:focus-visible {
 :is(a, button).hover\:text-white:hover {
   background-color: var(--hover-tint);
 }
+
+/* Text links turn flag red under the pointer. */
+a:not([class*="bg-"]):not([class*="border"]):hover {
+  color: var(--c-red);
+}

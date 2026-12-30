@@ -20,7 +20,7 @@ export function CountryHeroSection({ country }: CountryHeroSectionProps) {
         className="absolute top-0 inset-x-0 h-[500px] pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 85% 60% at 50% -15%, color-mix(in srgb, var(--pure-fg) calc(0.1 * 100%), transparent) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 75%)",
+            "radial-gradient(ellipse 85% 60% at 50% -15%, color-mix(in srgb, var(--c-primary) 22%, transparent) 0%, color-mix(in srgb, var(--c-plum) 9%, transparent) 45%, transparent 75%)",
         }}
       />
 
@@ -29,7 +29,7 @@ export function CountryHeroSection({ country }: CountryHeroSectionProps) {
         className="absolute inset-0 pointer-events-none opacity-25"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px)",
+            "linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
           WebkitMaskImage:
             "radial-gradient(ellipse 65% 55% at 50% 20%, #000 30%, transparent 85%)",
@@ -55,7 +55,7 @@ export function CountryHeroSection({ country }: CountryHeroSectionProps) {
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
           <div className="flex-1 space-y-4 sm:space-y-5">
             {/* Region & Code Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-slate-900/80 border border-indigo-500/40 text-indigo-300 text-[11px] font-mono font-medium shadow-[3px_3px_0_0_color-mix(in_srgb,var(--pure-fg)_30%,transparent)] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-slate-900/80 border border-indigo-500/40 text-indigo-300 text-[11px] font-mono font-medium shadow-md backdrop-blur-md">
               <MapPin className="w-3 h-3 text-indigo-400" />
               <span>
                 {country.region} · {country.code}

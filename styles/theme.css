@@ -6,142 +6,142 @@
   --font-heading: var(--font-rajdhani), 'Rajdhani', sans-serif;
   --font-mono: var(--font-mono), monospace;
 
-  /* ── Design system: Minimalism + Brutalism + Glassmorphism ──
-     Minimal   → neutral ink palette, one acid-lime accent, lots of air
-     Brutalist → square corners, hard 1–2px borders, hard offset shadows
-     Glass     → frosted translucent surfaces floating over a quiet field */
+  /* ── Design system: Editorial minimalism + glass ──
+     Colour    → the two colours of the Bangladesh flag: bottle green leads, red highlights
+     Minimal   → tinted neutrals, lots of air
+     Depth     → soft rounded corners, hairline borders, layered soft shadows
+     Glass     → frosted translucent surfaces floating over a faint flag
+     The actual colours of each theme are set in :root (dark) and .light (light.css). */
   --color-canvas-base: var(--pure-bg);
-  --color-canvas-card: var(--pure-bg);
-  --color-canvas-card-hover: var(--pure-bg);
-  --color-canvas-border: rgba(255, 255, 255, 0.3);
+  --color-canvas-card: var(--surface);
+  --color-canvas-card-hover: var(--surface);
+  --color-canvas-border: var(--line);
   --color-canvas-ink: var(--pure-bg);
 
-  --color-accent-indigo: var(--pure-fg);
-  --color-accent-cyan: var(--pure-fg);
+  --color-accent-indigo: var(--c-primary);
+  --color-accent-cyan: var(--c-cyan);
   --color-accent-emerald: #10b981;
   --color-accent-amber: #f59e0b;
 
-  /* Navy-tinted neutrals replace slate/gray */
+  /* Tinted neutrals replace slate/gray */
   --color-slate-50: var(--pure-fg);
   --color-slate-100: var(--pure-fg);
   --color-slate-200: var(--pure-fg);
-  --color-slate-300: var(--pure-fg);
-  --color-slate-400: var(--pure-fg);
-  --color-slate-500: var(--pure-fg);
-  --color-slate-600: var(--pure-fg);
-  --color-slate-700: var(--pure-fg);
-  --color-slate-800: var(--pure-bg);
-  --color-slate-900: var(--pure-bg);
-  --color-slate-950: var(--pure-bg);
+  --color-slate-300: var(--muted);
+  --color-slate-400: var(--muted);
+  --color-slate-500: var(--muted);
+  --color-slate-600: var(--muted);
+  --color-slate-700: var(--muted);
+  --color-slate-800: var(--surface);
+  --color-slate-900: var(--surface);
+  --color-slate-950: var(--surface);
   --color-gray-50: var(--pure-fg);
   --color-gray-100: var(--pure-fg);
   --color-gray-200: var(--pure-fg);
-  --color-gray-300: var(--pure-fg);
-  --color-gray-400: var(--pure-fg);
-  --color-gray-500: var(--pure-fg);
-  --color-gray-600: var(--pure-fg);
-  --color-gray-700: var(--pure-fg);
-  --color-gray-800: var(--pure-bg);
-  --color-gray-900: var(--pure-bg);
-  --color-gray-950: var(--pure-bg);
+  --color-gray-300: var(--muted);
+  --color-gray-400: var(--muted);
+  --color-gray-500: var(--muted);
+  --color-gray-600: var(--muted);
+  --color-gray-700: var(--muted);
+  --color-gray-800: var(--surface);
+  --color-gray-900: var(--surface);
+  --color-gray-950: var(--surface);
 
-  /* Scholarly blue: indigo / violet / purple / blue families */
-  --color-indigo-50: var(--pure-fg);
-  --color-indigo-100: var(--pure-fg);
-  --color-indigo-200: var(--pure-fg);
-  --color-indigo-300: var(--pure-fg);
-  --color-indigo-400: var(--pure-fg);
-  --color-indigo-500: var(--pure-fg);
-  --color-indigo-600: var(--pure-fg);
-  --color-indigo-700: var(--pure-fg);
-  --color-indigo-800: var(--pure-bg);
-  --color-indigo-900: var(--pure-bg);
-  --color-indigo-950: var(--pure-bg);
-  --color-violet-50: var(--pure-fg);
-  --color-violet-100: var(--pure-fg);
-  --color-violet-200: var(--pure-fg);
-  --color-violet-300: var(--pure-fg);
-  --color-violet-400: var(--pure-fg);
-  --color-violet-500: var(--pure-fg);
-  --color-violet-600: var(--pure-fg);
-  --color-violet-700: var(--pure-fg);
-  --color-violet-800: var(--pure-bg);
-  --color-violet-900: var(--pure-bg);
-  --color-violet-950: var(--pure-bg);
-  --color-purple-50: var(--pure-fg);
-  --color-purple-100: var(--pure-fg);
-  --color-purple-200: var(--pure-fg);
-  --color-purple-300: var(--pure-fg);
-  --color-purple-400: var(--pure-fg);
-  --color-purple-500: var(--pure-fg);
-  --color-purple-600: var(--pure-fg);
-  --color-purple-700: var(--pure-fg);
-  --color-purple-800: var(--pure-bg);
-  --color-purple-900: var(--pure-bg);
-  --color-purple-950: var(--pure-bg);
-  --color-blue-50: var(--pure-fg);
-  --color-blue-100: var(--pure-fg);
-  --color-blue-200: var(--pure-fg);
-  --color-blue-300: var(--pure-fg);
-  --color-blue-400: var(--pure-fg);
-  --color-blue-500: var(--pure-fg);
-  --color-blue-600: var(--pure-fg);
-  --color-blue-700: var(--pure-fg);
-  --color-blue-800: var(--pure-bg);
-  --color-blue-900: var(--pure-bg);
-  --color-blue-950: var(--pure-bg);
+  /* Accent families. Each follows the theme, so it stays readable on light and dark. */
+  --color-indigo-50: var(--c-primary);
+  --color-indigo-100: var(--c-primary);
+  --color-indigo-200: var(--c-primary);
+  --color-indigo-300: var(--c-primary);
+  --color-indigo-400: var(--c-primary);
+  --color-indigo-500: var(--c-primary);
+  --color-indigo-600: var(--c-primary);
+  --color-indigo-700: var(--c-primary);
+  --color-indigo-800: color-mix(in srgb, var(--c-primary) 16%, var(--surface));
+  --color-indigo-900: color-mix(in srgb, var(--c-primary) 16%, var(--surface));
+  --color-indigo-950: color-mix(in srgb, var(--c-primary) 16%, var(--surface));
+  --color-blue-50: var(--c-primary);
+  --color-blue-100: var(--c-primary);
+  --color-blue-200: var(--c-primary);
+  --color-blue-300: var(--c-primary);
+  --color-blue-400: var(--c-primary);
+  --color-blue-500: var(--c-primary);
+  --color-blue-600: var(--c-primary);
+  --color-blue-700: var(--c-primary);
+  --color-blue-800: color-mix(in srgb, var(--c-primary) 16%, var(--surface));
+  --color-blue-900: color-mix(in srgb, var(--c-primary) 16%, var(--surface));
+  --color-blue-950: color-mix(in srgb, var(--c-primary) 16%, var(--surface));
+  --color-violet-50: var(--c-plum);
+  --color-violet-100: var(--c-plum);
+  --color-violet-200: var(--c-plum);
+  --color-violet-300: var(--c-plum);
+  --color-violet-400: var(--c-plum);
+  --color-violet-500: var(--c-plum);
+  --color-violet-600: var(--c-plum);
+  --color-violet-700: var(--c-plum);
+  --color-violet-800: color-mix(in srgb, var(--c-plum) 16%, var(--surface));
+  --color-violet-900: color-mix(in srgb, var(--c-plum) 16%, var(--surface));
+  --color-violet-950: color-mix(in srgb, var(--c-plum) 16%, var(--surface));
+  --color-purple-50: var(--c-plum);
+  --color-purple-100: var(--c-plum);
+  --color-purple-200: var(--c-plum);
+  --color-purple-300: var(--c-plum);
+  --color-purple-400: var(--c-plum);
+  --color-purple-500: var(--c-plum);
+  --color-purple-600: var(--c-plum);
+  --color-purple-700: var(--c-plum);
+  --color-purple-800: color-mix(in srgb, var(--c-plum) 16%, var(--surface));
+  --color-purple-900: color-mix(in srgb, var(--c-plum) 16%, var(--surface));
+  --color-purple-950: color-mix(in srgb, var(--c-plum) 16%, var(--surface));
+  --color-cyan-50: var(--c-cyan);
+  --color-cyan-100: var(--c-cyan);
+  --color-cyan-200: var(--c-cyan);
+  --color-cyan-300: var(--c-cyan);
+  --color-cyan-400: var(--c-cyan);
+  --color-cyan-500: var(--c-cyan);
+  --color-cyan-600: var(--c-cyan);
+  --color-cyan-700: var(--c-cyan);
+  --color-cyan-800: color-mix(in srgb, var(--c-cyan) 16%, var(--surface));
+  --color-cyan-900: color-mix(in srgb, var(--c-cyan) 16%, var(--surface));
+  --color-cyan-950: color-mix(in srgb, var(--c-cyan) 16%, var(--surface));
+  --color-sky-50: var(--c-cyan);
+  --color-sky-100: var(--c-cyan);
+  --color-sky-200: var(--c-cyan);
+  --color-sky-300: var(--c-cyan);
+  --color-sky-400: var(--c-cyan);
+  --color-sky-500: var(--c-cyan);
+  --color-sky-600: var(--c-cyan);
+  --color-sky-700: var(--c-cyan);
+  --color-sky-800: color-mix(in srgb, var(--c-cyan) 16%, var(--surface));
+  --color-sky-900: color-mix(in srgb, var(--c-cyan) 16%, var(--surface));
+  --color-sky-950: color-mix(in srgb, var(--c-cyan) 16%, var(--surface));
+  --color-teal-50: var(--c-teal);
+  --color-teal-100: var(--c-teal);
+  --color-teal-200: var(--c-teal);
+  --color-teal-300: var(--c-teal);
+  --color-teal-400: var(--c-teal);
+  --color-teal-500: var(--c-teal);
+  --color-teal-600: var(--c-teal);
+  --color-teal-700: var(--c-teal);
+  --color-teal-800: color-mix(in srgb, var(--c-teal) 16%, var(--surface));
+  --color-teal-900: color-mix(in srgb, var(--c-teal) 16%, var(--surface));
+  --color-teal-950: color-mix(in srgb, var(--c-teal) 16%, var(--surface));
 
-  /* Academic gold: cyan / sky / teal families */
-  --color-cyan-50: var(--pure-fg);
-  --color-cyan-100: var(--pure-fg);
-  --color-cyan-200: var(--pure-fg);
-  --color-cyan-300: var(--pure-fg);
-  --color-cyan-400: var(--pure-fg);
-  --color-cyan-500: var(--pure-fg);
-  --color-cyan-600: var(--pure-fg);
-  --color-cyan-700: var(--pure-fg);
-  --color-cyan-800: var(--pure-bg);
-  --color-cyan-900: var(--pure-bg);
-  --color-cyan-950: var(--pure-bg);
-  --color-sky-50: var(--pure-fg);
-  --color-sky-100: var(--pure-fg);
-  --color-sky-200: var(--pure-fg);
-  --color-sky-300: var(--pure-fg);
-  --color-sky-400: var(--pure-fg);
-  --color-sky-500: var(--pure-fg);
-  --color-sky-600: var(--pure-fg);
-  --color-sky-700: var(--pure-fg);
-  --color-sky-800: var(--pure-bg);
-  --color-sky-900: var(--pure-bg);
-  --color-sky-950: var(--pure-bg);
-  --color-teal-50: var(--pure-fg);
-  --color-teal-100: var(--pure-fg);
-  --color-teal-200: var(--pure-fg);
-  --color-teal-300: var(--pure-fg);
-  --color-teal-400: var(--pure-fg);
-  --color-teal-500: var(--pure-fg);
-  --color-teal-600: var(--pure-fg);
-  --color-teal-700: var(--pure-fg);
-  --color-teal-800: var(--pure-bg);
-  --color-teal-900: var(--pure-bg);
-  --color-teal-950: var(--pure-bg);
+  /* Soft corners. rounded-full stays for dots/avatars. */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.25rem;
+  --radius-4xl: 1.5rem;
 
-  /* Square everything (brutalist). rounded-full stays for dots/avatars. */
-  --radius-xs: 0;
-  --radius-sm: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-2xl: 0;
-  --radius-3xl: 0;
-  --radius-4xl: 0;
-
-  /* Hard offset shadows instead of soft glows */
-  --shadow-sm: 2px 2px 0 0 color-mix(in srgb, var(--pure-fg) 30%, transparent);
-  --shadow-md: 3px 3px 0 0 color-mix(in srgb, var(--pure-fg) 30%, transparent);
-  --shadow-lg: 4px 4px 0 0 color-mix(in srgb, var(--pure-fg) 30%, transparent);
-  --shadow-xl: 6px 6px 0 0 color-mix(in srgb, var(--pure-fg) 30%, transparent);
-  --shadow-2xl: 8px 8px 0 0 color-mix(in srgb, var(--pure-fg) 30%, transparent);
+  /* Layered soft shadows */
+  --shadow-sm: 0 1px 2px var(--shade);
+  --shadow-md: 0 2px 4px var(--shade), 0 8px 20px -8px var(--shade);
+  --shadow-lg: 0 4px 8px var(--shade), 0 16px 34px -12px var(--shade);
+  --shadow-xl: 0 6px 12px var(--shade), 0 24px 48px -16px var(--shade);
+  --shadow-2xl: 0 12px 24px var(--shade), 0 36px 70px -20px var(--shade);
 
   /* Slightly scaled down heading & title font size tokens */
   --text-2xl: 1.35rem;
@@ -154,21 +154,34 @@
 
 :root {
   color-scheme: dark;
+  /* Dark theme: green-black canvas, raised charcoal surfaces, mint and champagne accents */
+  --pure-bg: #06120e;
+  --pure-fg: #ecf4f0;
+  --surface: #0d1d17;
+  --muted: #b1c4bb;
+  --c-primary: #45d3a2;
+  --c-red: #ff6d7a;
+  --c-plum: #ff8a94;
+  --c-cyan: #6fd9bd;
+  --c-teal: #7ee2bd;
+  --shade: rgba(0, 0, 0, 0.42);
+  --glow-1: rgba(0, 106, 78, 0.24);
+  --glow-2: rgba(244, 42, 65, 0.15);
+  --dot: rgba(236, 244, 240, 0.06);
+  --line: rgba(120, 214, 176, 0.17);
   --background: var(--pure-bg);
   --foreground: var(--pure-fg);
-  /* Button colours: white on dark, black on light */
-  --pure-fg: #ffffff;
-  --pure-bg: #000000;
-  --btn-bg: #ffffff;
-  --btn-fg: #000000;
-  --btn-hover: #d4d4d8;
-  /* Hover: a light tint of the foreground colour, a firmer line, and the text colour stays as it is. */
-  --hover-tint: color-mix(in srgb, var(--pure-fg) 9%, transparent);
-  --hover-fill: color-mix(in srgb, var(--pure-fg) 18%, transparent);
-  --hover-line: color-mix(in srgb, var(--pure-fg) 85%, transparent);
-  --hover-shadow: 0 14px 30px -16px color-mix(in srgb, var(--pure-fg) 55%, transparent);
-  --accent: var(--pure-fg);
-  --line: rgba(255, 255, 255, 0.3);
+  --color-white: var(--pure-fg);
+  --btn-bg: var(--c-primary);
+  --btn-fg: #03140d;
+  --btn-hover: #6fe0b8;
+  --btn-gradient: linear-gradient(135deg, #5fdcb0 0%, #2fbd8c 100%);
+  /* Hover: a light tint of the accent, a firmer line, and the text colour stays as it is. */
+  --hover-tint: color-mix(in srgb, var(--c-primary) 11%, transparent);
+  --hover-fill: color-mix(in srgb, var(--c-primary) 18%, transparent);
+  --hover-line: color-mix(in srgb, var(--c-red) 70%, transparent);
+  --hover-shadow: 0 18px 36px -18px color-mix(in srgb, var(--c-primary) 55%, transparent);
+  --accent: var(--c-primary);
   --font-rajdhani: 'Rajdhani', sans-serif;
   --font-heading: 'Rajdhani', sans-serif;
 }
