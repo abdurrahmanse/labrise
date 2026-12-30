@@ -3,7 +3,7 @@ import type { Query } from "@tanstack/react-query";
 import { gcTimes } from "./staleTimes";
 
 /** Bump this to drop every saved query after a data shape change. */
-export const CACHE_VERSION = "v1";
+export const CACHE_VERSION = "v2";
 
 /** Saves the query cache to localStorage so a returning visitor sees data instantly, even offline. */
 export const createPersister = () =>
