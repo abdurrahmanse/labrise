@@ -7,7 +7,8 @@ export const toUniversity = (dto: UniversityDto): UniversityEntry => ({
   region: dto.region,
   funding: dto.funding,
   deadline: dto.deadline,
-  site: dto.site
+  site: dto.site,
+  apply: dto.apply
 });
 
 export const toUniversityDto = (entry: UniversityEntry): UniversityDto => ({
@@ -16,5 +17,6 @@ export const toUniversityDto = (entry: UniversityEntry): UniversityDto => ({
   region: entry.region,
   funding: entry.funding,
   deadline: entry.deadline,
-  site: entry.site
+  site: entry.site,
+  apply: entry.apply
 });

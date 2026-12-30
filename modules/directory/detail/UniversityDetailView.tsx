@@ -51,9 +51,9 @@ export function UniversityDetailView({ university }: { university: UniversityEnt
           [detailText.facts.funding, university.funding],
           [detailText.facts.typicalDeadline, university.deadline],
           [
-            detailText.facts.officialSite,
-            <a key="s" href={university.site} target="_blank" rel="noopener noreferrer" className={`${inlineLinkClass} inline-flex items-center gap-1`}>
-              {university.site.replace("https://", "")} <ExternalLink className="w-4 h-4" />
+            university.apply ? detailText.facts.applyPortal : detailText.facts.officialSite,
+            <a key="s" href={university.apply ?? university.site} target="_blank" rel="noopener noreferrer" className={`${inlineLinkClass} inline-flex items-center gap-1`}>
+              {university.apply ? detailText.hints.applyAt(university.name) : university.site.replace("https://", "")} <ExternalLink className="w-4 h-4" />
             </a>
           ],
           ...(country ? ([[detailText.facts.professorFirstShort, country.supervisor], [detailText.facts.applicationFee, country.fee]] as [string, React.ReactNode][]) : [])

@@ -25,7 +25,7 @@ export function UniversityStudySection({ university }: { university: UniversityE
             <BulletList items={detail.scholarships} />
           </Block>
           <Block title={detailText.blocks.openPositions}>
-            <ExternalLinks items={[{ label: detailText.hints.website(university.name), href: university.site }, ...detail.find]} />
+            <ExternalLinks items={[university.apply ? { label: detailText.hints.applyAt(university.name), href: university.apply } : { label: detailText.hints.website(university.name), href: university.site }, ...detail.find]} />
           </Block>
           <Block title={detailText.blocks.tipsShort}>
             <BulletList items={detail.tips} />

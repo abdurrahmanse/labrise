@@ -9,6 +9,8 @@ export interface UniversityEntry {
   funding: string;
   deadline: string;
   site: string;
+  /** The page where an applicant applies. Set only when it was found on the university's own site. */
+  apply?: string;
 }
 
 export interface ProfessorEntry {

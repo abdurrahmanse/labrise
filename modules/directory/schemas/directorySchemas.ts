@@ -23,7 +23,8 @@ export const universityDtoSchema = z.object({
   region,
   funding: z.string(),
   deadline: z.string(),
-  site: z.string()
+  site: z.string(),
+  apply: z.string().optional()
 });
 
 export const professorDtoSchema = z.object({
